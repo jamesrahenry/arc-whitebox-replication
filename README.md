@@ -13,7 +13,7 @@ pre-registration evidence for the locked-set policy of §4.
 
 ## Layout
 
-- `WRITEUP.md` — the document itself.
+- `WRITEUP.md` — the document itself (rendered copy: `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695.pdf`).
 - `moment_chain/` — the graded submission (`estimator_chain.py`), the stabilizer fitting
   and validation scripts, the diagnosis series (§1), the ground-truth K3 test suite (§4)
   with its experiment ledger (`FULL_K3_FOLLOWUP.md`), and per-experiment `*_results.json`.
