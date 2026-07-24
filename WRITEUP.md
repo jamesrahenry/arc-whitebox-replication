@@ -80,6 +80,13 @@ estimator of {κ3, E[zc²ᵢzcⱼ]} at fixed sample count would be worth up to ~
 any probe-fed correction scheme; shrinkage-family estimators are excluded by the
 bias-amplification dynamics above, not by their variance performance.
 
+Sampling methods win Phase 1's raw metric, and this document says so plainly. The case
+for the analytic track is the motivating regime rather than the current benchmark:
+settings where sampling itself is unreliable, including rare events, distribution shift,
+and the evaluation of non-random models whose behavior under test may differ from
+deployment (§8). The diagnosis, the stabilization method, and the error budget are
+offered as contributions to that program.
+
 ## The referenced graded submission: #314695
 
 This write-up refers to submission #314695 (graded 2026-07-03): `estimator_chain.py`, a
@@ -93,6 +100,14 @@ inputs from an N=4096 plain-MC probe seeded deterministically from each MLP's ow
 | raw final-layer MSE | 5.89e-6 |
 | effective-compute multiplier (FLOPs 13.6% of budget + wall time) | 0.169 |
 | adjusted score | 9.97e-7 |
+
+The gap between 13.6% (FLOPs) and 0.169 (multiplier) is the grader's wall-time term,
+which bills residual wall-clock seconds at 1e11 FLOP-equivalents per second. For this
+estimator it is dominated by Python-level dispatch of the 32 per-layer Hermite-series
+loops under `fnp`, not by the probe's few large matrix multiplications; an earlier
+version of this chain family (v6.2-v6.3 in the working ledger) reduced this term roughly
+tenfold by batching, and further reduction toward the 0.10 floor is an engineering
+matter rather than an algorithmic one.
 
 The graded raw score sits between the fixed-development-seed validation value (5.2e-6,
 nets 40-49) and the seed-resampled expectations (7.45e-6 on the same nets; 8.13e-6, SEM
@@ -165,6 +180,24 @@ against the filter's own residual trajectory, not an idealized one). What is new
 narrow and specific: showing that a deterministic analytic propagation chain, rather than
 a learned sequence model or a stochastic filter, has the same
 compounding-and-compensation failure mode, and that the same remedy applies.
+
+The estimator's structure, per net:
+
+```
+MC probe (once per net, N=4096, ~6% of the FLOP budget):
+    x ~ N(0, I) forwarded through all 32 layers; at each layer l it records
+    the cumulants κ3(l), κ4(l), and the pair field E[zc²ᵢ zcⱼ](l)
+
+per-layer update (l = 1 .. 32):
+    (μ, Σ)  ──W_l──►  (μ_pre, Σ_pre)
+    (μ_pre, Σ_pre)  ──K=10 Hermite ReLU closure──►  raw closure (m̂, Ŝ)
+    (μ_pre, Σ_pre, probe cumulants at l)  ──►  8 mean + 6 variance +
+                                               2 off-diagonal features
+    (m̂, Ŝ) + per-layer linear corrector on those features  ──►  (μ, Σ) for l+1
+
+corrector coefficients: 16 per layer × 32 layers = 512 total, fitted once
+offline (DAgger-style, described below) and embedded in the submission file
+```
 
 - Chain state: (mean, covariance), propagated by a Hermite-series bivariate Gaussian ReLU
   closure [6, 7] (exact diagonal; series `E[relu(u)relu(v)] = σuσv Σk ak(αu)ak(αv)ρ^k` with
