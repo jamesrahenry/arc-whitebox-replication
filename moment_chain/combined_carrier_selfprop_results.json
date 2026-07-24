@@ -1,0 +1,92 @@
+{
+  "ids": [
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809
+  ],
+  "layers": [
+    8
+  ],
+  "note": "self-propagated (no-feedback Gaussian closure) pre-ReLU stats, not oracle-published",
+  "policy": "locked IDs only; no fitting or estimator export",
+  "results": {
+    "800": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 2.0368727571503417e-05,
+        "selfprop_combined_cosine": 0.8159974396904878,
+        "selfprop_local_cosine": 0.39046811264503906
+      }
+    },
+    "801": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 3.390284253374204e-05,
+        "selfprop_combined_cosine": 0.7212339577450977,
+        "selfprop_local_cosine": 0.4594656090662429
+      }
+    },
+    "802": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 2.1768409652953048e-05,
+        "selfprop_combined_cosine": 0.7008513270778912,
+        "selfprop_local_cosine": 0.4559421824951381
+      }
+    },
+    "803": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 2.192975730603403e-05,
+        "selfprop_combined_cosine": 0.7976140265811057,
+        "selfprop_local_cosine": 0.40515055614961687
+      }
+    },
+    "804": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 3.9065805025200506e-05,
+        "selfprop_combined_cosine": 0.8012089371668795,
+        "selfprop_local_cosine": 0.5332710905757414
+      }
+    },
+    "805": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 2.472571681984538e-05,
+        "selfprop_combined_cosine": 0.8702928384488204,
+        "selfprop_local_cosine": 0.675627010130679
+      }
+    },
+    "806": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 3.166520491911317e-05,
+        "selfprop_combined_cosine": 0.6886123165981063,
+        "selfprop_local_cosine": 0.42180474390249506
+      }
+    },
+    "807": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 3.0244724560132155e-05,
+        "selfprop_combined_cosine": 0.7220765648891554,
+        "selfprop_local_cosine": 0.48904365304858727
+      }
+    },
+    "808": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 3.927896745190669e-05,
+        "selfprop_combined_cosine": 0.5462538301799899,
+        "selfprop_local_cosine": 0.23679769534846898
+      }
+    },
+    "809": {
+      "8": {
+        "pre_relu_mean_propagation_relative_error": 2.680259346227948e-05,
+        "selfprop_combined_cosine": 0.7815880234657524,
+        "selfprop_local_cosine": 0.3685791050617591
+      }
+    }
+  },
+  "window": 3
+}

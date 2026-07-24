@@ -1,0 +1,121 @@
+{
+  "ids": [
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809
+  ],
+  "layers": [
+    8
+  ],
+  "policy": "locked IDs only; no fitting -- Am/Av/Ao held fixed at estimator_chain.py's values",
+  "results": {
+    "800": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.384876094048004,
+        "estimator_mse_combined_carrier_k3": 1.6313826160413257e-06,
+        "estimator_mse_oracle_k3": 9.506248783188996e-08,
+        "estimator_mse_probed_k3": 4.703701701218159e-07,
+        "gaussian_mse": 4.706147564122846e-06,
+        "probed_k3_vs_oracle_relative_error": 0.032903225543913915
+      }
+    },
+    "801": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.4476925971932866,
+        "estimator_mse_combined_carrier_k3": 2.071967504248398e-06,
+        "estimator_mse_oracle_k3": 1.0145291198295852e-07,
+        "estimator_mse_probed_k3": 3.7405828538487835e-07,
+        "gaussian_mse": 6.262325093121088e-06,
+        "probed_k3_vs_oracle_relative_error": 0.03365742611129493
+      }
+    },
+    "802": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.470123877651002,
+        "estimator_mse_combined_carrier_k3": 1.629031239343061e-06,
+        "estimator_mse_oracle_k3": 1.0351349623904935e-07,
+        "estimator_mse_probed_k3": 3.4427068888055735e-07,
+        "gaussian_mse": 3.4571694859538072e-06,
+        "probed_k3_vs_oracle_relative_error": 0.035403435808840075
+      }
+    },
+    "803": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.4403569505990081,
+        "estimator_mse_combined_carrier_k3": 1.5216796430820603e-06,
+        "estimator_mse_oracle_k3": 1.1596966069616216e-07,
+        "estimator_mse_probed_k3": 3.173303443433778e-07,
+        "gaussian_mse": 4.496857542412113e-06,
+        "probed_k3_vs_oracle_relative_error": 0.03189481550148211
+      }
+    },
+    "804": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.39300418967170736,
+        "estimator_mse_combined_carrier_k3": 1.5280793931525667e-06,
+        "estimator_mse_oracle_k3": 1.1043372509547552e-07,
+        "estimator_mse_probed_k3": 3.397645179803027e-07,
+        "gaussian_mse": 4.1496908671660086e-06,
+        "probed_k3_vs_oracle_relative_error": 0.04522795843858498
+      }
+    },
+    "805": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.4376925953262574,
+        "estimator_mse_combined_carrier_k3": 1.1721977395065163e-06,
+        "estimator_mse_oracle_k3": 1.0287048083863857e-07,
+        "estimator_mse_probed_k3": 3.3685607279689517e-07,
+        "gaussian_mse": 2.788859625135226e-06,
+        "probed_k3_vs_oracle_relative_error": 0.03045346834265178
+      }
+    },
+    "806": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.46160733372510565,
+        "estimator_mse_combined_carrier_k3": 1.665505301700223e-06,
+        "estimator_mse_oracle_k3": 9.862620289938459e-08,
+        "estimator_mse_probed_k3": 3.878421041558251e-07,
+        "gaussian_mse": 4.002287881987842e-06,
+        "probed_k3_vs_oracle_relative_error": 0.033255975597506086
+      }
+    },
+    "807": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.45019686342969045,
+        "estimator_mse_combined_carrier_k3": 1.4912730191981071e-06,
+        "estimator_mse_oracle_k3": 9.173385956136173e-08,
+        "estimator_mse_probed_k3": 3.339252456042377e-07,
+        "gaussian_mse": 3.7519098760989985e-06,
+        "probed_k3_vs_oracle_relative_error": 0.029707186268936554
+      }
+    },
+    "808": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.40002286272459975,
+        "estimator_mse_combined_carrier_k3": 1.5914351146251722e-06,
+        "estimator_mse_oracle_k3": 1.2327956209226317e-07,
+        "estimator_mse_probed_k3": 3.101290918802563e-07,
+        "gaussian_mse": 4.57748647284921e-06,
+        "probed_k3_vs_oracle_relative_error": 0.02133306657073044
+      }
+    },
+    "809": {
+      "8": {
+        "combined_carrier_k3_vs_oracle_relative_error": 0.3720245806418004,
+        "estimator_mse_combined_carrier_k3": 1.8451824179135604e-06,
+        "estimator_mse_oracle_k3": 1.217436677914143e-07,
+        "estimator_mse_probed_k3": 4.0302600577843973e-07,
+        "gaussian_mse": 4.202560591556462e-06,
+        "probed_k3_vs_oracle_relative_error": 0.024015694672285665
+      }
+    }
+  },
+  "window": 3
+}

@@ -1,0 +1,80 @@
+{
+  "estimator": "estimator_chain.py #314695, mean-path only, oracle-fed one-step",
+  "ids": [
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809
+  ],
+  "layers": [
+    8
+  ],
+  "policy": "locked IDs only; no fitting or estimator export",
+  "results": {
+    "800": {
+      "8": {
+        "estimator_chain_one_step_mse": 4.1315150094630506e-07,
+        "gaussian_only_one_step_mse": 1.8362632497225088e-06
+      }
+    },
+    "801": {
+      "8": {
+        "estimator_chain_one_step_mse": 4.5021216541923083e-07,
+        "gaussian_only_one_step_mse": 3.987958805457033e-06
+      }
+    },
+    "802": {
+      "8": {
+        "estimator_chain_one_step_mse": 3.87112948884278e-07,
+        "gaussian_only_one_step_mse": 6.382700586873756e-06
+      }
+    },
+    "803": {
+      "8": {
+        "estimator_chain_one_step_mse": 2.4383283088284696e-07,
+        "gaussian_only_one_step_mse": 7.747390405419126e-06
+      }
+    },
+    "804": {
+      "8": {
+        "estimator_chain_one_step_mse": 3.176531188255553e-07,
+        "gaussian_only_one_step_mse": 3.821857947544473e-06
+      }
+    },
+    "805": {
+      "8": {
+        "estimator_chain_one_step_mse": 3.691292551472305e-07,
+        "gaussian_only_one_step_mse": 1.810657888667405e-06
+      }
+    },
+    "806": {
+      "8": {
+        "estimator_chain_one_step_mse": 4.3885340014124723e-07,
+        "gaussian_only_one_step_mse": 3.6419343116222425e-06
+      }
+    },
+    "807": {
+      "8": {
+        "estimator_chain_one_step_mse": 1.1312974981663087e-06,
+        "gaussian_only_one_step_mse": 1.475145204210794e-06
+      }
+    },
+    "808": {
+      "8": {
+        "estimator_chain_one_step_mse": 2.4945680469122855e-07,
+        "gaussian_only_one_step_mse": 3.3252754701429727e-06
+      }
+    },
+    "809": {
+      "8": {
+        "estimator_chain_one_step_mse": 4.68277891354308e-07,
+        "gaussian_only_one_step_mse": 3.922265095582696e-06
+      }
+    }
+  }
+}

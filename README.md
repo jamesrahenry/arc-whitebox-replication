@@ -1,0 +1,50 @@
+# arc-whitebox-replication
+
+Replication package for **"Stabilizing Cumulant Propagation at Depth 32: A
+Trajectory-Calibrated Moment Chain"** (`WRITEUP.md`), an algorithmic-contribution
+submission for the ARC White-Box Estimation Challenge 2026, Phase 1, referencing graded
+submission **#314695**. James Henry (jamesrahenry).
+
+Every quantitative claim in the write-up traces to a named script and committed results
+file (three marked exceptions, listed in the write-up's Disclosure section). This
+repository contains exactly those scripts and results files, copied verbatim from the
+private working repository; `PROVENANCE.md` records the snapshot cut and the
+pre-registration evidence for the locked-set policy of §4.
+
+## Layout
+
+- `WRITEUP.md` — the document itself.
+- `moment_chain/` — the graded submission (`estimator_chain.py`), the stabilizer fitting
+  and validation scripts, the diagnosis series (§1), the ground-truth K3 test suite (§4)
+  with its experiment ledger (`FULL_K3_FOLLOWUP.md`), and per-experiment `*_results.json`.
+- `research/arc/` — the probe-noise decomposition suite (§5), the town-hall measurements
+  (§6), the subspace-split probe (§6/§7), and the null-model census scripts cited in §8,
+  with results.
+
+## What is deliberately excluded
+
+- **Our sampling-family estimator** (a separate leaderboard entry, not the subject of the
+  write-up). Two scripts here (`subspace_split_probe.py`,
+  `conditional_final_layer_test.py`) import it for comparison runs and will not execute
+  without it; its committed results files are included, and the file is available to the
+  challenge organizers on request during the competition.
+- Internal strategy and planning documents.
+
+## External dependencies
+
+- The public challenge dataset (`aicrowd/arc-whestbench-public-2026`) and keenanpepper's
+  public datasets (`keenanpepper/arc-whestbench-higher-moments-2026`,
+  `keenanpepper/whest-k3-tensors-2026`), all on Hugging Face; scripts download or read
+  them from the standard HF cache.
+- The §8 census scripts additionally depend on the public Rosetta toolchain
+  (`jamesrahenry/Rosetta_Tools`, `jamesrahenry/Rosetta_Analysis`) and its concept-pair
+  data.
+- The §1 diagnosis series was run against ARC's reference implementation
+  (`alignment-research-center/mlp_cumulant_propagation`).
+- Some scripts stub the grader-only `flopscope`/`whestbench` packages at import time
+  (see `estimator_baseline_gate.py`); this is how the graded submission file is imported
+  unmodified outside the grader sandbox.
+
+## License
+
+MIT.

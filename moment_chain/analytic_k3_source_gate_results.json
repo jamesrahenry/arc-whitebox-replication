@@ -1,0 +1,100 @@
+{
+  "ids": [
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809
+  ],
+  "layers": [
+    8
+  ],
+  "policy": "locked IDs only; no fitting or estimator export",
+  "results": {
+    "800": {
+      "8": {
+        "source_cross_relative_error": 0.6748296720601241,
+        "source_optimal_scale": 2.228654278523253,
+        "source_to_truth_cosine": 0.5702370804673053,
+        "truth_a_b_relative_error": 6.513474170132475e-06
+      }
+    },
+    "801": {
+      "8": {
+        "source_cross_relative_error": 0.6863464341059817,
+        "source_optimal_scale": 1.1490029766465224,
+        "source_to_truth_cosine": 0.5600478246489474,
+        "truth_a_b_relative_error": 1.5969749545962196e-05
+      }
+    },
+    "802": {
+      "8": {
+        "source_cross_relative_error": 0.6852479342754785,
+        "source_optimal_scale": 1.5741562673758265,
+        "source_to_truth_cosine": 0.5610276871282928,
+        "truth_a_b_relative_error": 1.2400002230041914e-05
+      }
+    },
+    "803": {
+      "8": {
+        "source_cross_relative_error": 0.6920774056712797,
+        "source_optimal_scale": 1.2065298589662574,
+        "source_to_truth_cosine": 0.5549077349692654,
+        "truth_a_b_relative_error": 9.521151257322637e-06
+      }
+    },
+    "804": {
+      "8": {
+        "source_cross_relative_error": 0.4583897049021792,
+        "source_optimal_scale": 2.9632568668775368,
+        "source_to_truth_cosine": 0.7359417742578694,
+        "truth_a_b_relative_error": 7.291054634553102e-06
+      }
+    },
+    "805": {
+      "8": {
+        "source_cross_relative_error": 0.4131524184613,
+        "source_optimal_scale": 2.5869376606696126,
+        "source_to_truth_cosine": 0.7660597767398442,
+        "truth_a_b_relative_error": 7.048992707738308e-06
+      }
+    },
+    "806": {
+      "8": {
+        "source_cross_relative_error": 0.6673064909246416,
+        "source_optimal_scale": 2.080643057778766,
+        "source_to_truth_cosine": 0.5767958989758497,
+        "truth_a_b_relative_error": 1.0985062465316195e-05
+      }
+    },
+    "807": {
+      "8": {
+        "source_cross_relative_error": 0.6296483946553526,
+        "source_optimal_scale": 1.873307578568631,
+        "source_to_truth_cosine": 0.6085652022130805,
+        "truth_a_b_relative_error": 6.045409411118797e-06
+      }
+    },
+    "808": {
+      "8": {
+        "source_cross_relative_error": 0.7531410204246057,
+        "source_optimal_scale": 1.8100929813224884,
+        "source_to_truth_cosine": 0.4968490510964012,
+        "truth_a_b_relative_error": 1.4501032237012102e-05
+      }
+    },
+    "809": {
+      "8": {
+        "source_cross_relative_error": 0.7266439191568469,
+        "source_optimal_scale": 1.58777206436076,
+        "source_to_truth_cosine": 0.5228346591831429,
+        "truth_a_b_relative_error": 1.0541788758805706e-05
+      }
+    }
+  }
+}
