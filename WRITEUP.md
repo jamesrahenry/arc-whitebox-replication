@@ -573,6 +573,15 @@ rank-scheduled carriers discussed in §6.
 
 ## 9. Artifacts
 
+**Code availability.** Every script and results file referenced in this document is
+published as a replication package at
+`github.com/jamesrahenry/arc-whitebox-replication` (public as of this document's
+posting; MIT). It includes the graded submission file itself (`estimator_chain.py`) and
+a provenance record with the pre-registration evidence for §4. Our separate
+sampling-family estimator is excluded during the competition and available to the
+organizers on request; the full working-repository history likewise.
+
+
 - `estimator_chain.py` — the graded single-file fnp submission: #314695, adjusted
   9.97e-7, raw 5.89e-6, multiplier 0.169 (all three grader-reported and independently
   rounded; they need not multiply exactly; grader, 2026-07-03). Consistent with the
