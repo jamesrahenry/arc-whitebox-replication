@@ -1,13 +1,8 @@
 # Stabilizing Cumulant Propagation at Depth 32: A Trajectory-Calibrated Moment Chain
 
 *Technical write-up for the ARC White-Box Estimation Challenge 2026, Phase 1 (algorithmic
-contribution submission). James Henry (jamesrahenry). 2026-07-03. Updated 2026-07-22
-(§§4–5 added: ground-truth joint-cumulant tests and a probe-noise decomposition; §6
-extended with a concurrent-write-up comparison; §7 extended with a tested transfer
-negative), 2026-07-23 (second adversarial review; corrections in §2 and the Summary; a
-referenced-submission summary added after the Summary), and 2026-07-24 (§6: relation to
-the organizers' town hall, with a new covariance-rank depth measurement; editorial pass
-for register and structure; §8 discussion of non-random networks added).*
+contribution submission). James Henry (jamesrahenry). 2026-07-03, revised through
+2026-07-24; revision history in "Disclosure and provenance" at the end.*
 
 *Disclosure: this work was AI-assisted (Claude, Anthropic). The model proposed
 experiments, wrote the code, and drafted this document; the author directed the research
@@ -668,6 +663,16 @@ seed-resampled expectation is 7.45e-6),
 one previously-uncommitted supporting experiment (now committed:
 `research/arc/antithetic_probe_toy.py`), and the training-overlap caveats now stated
 inline in §5.
+
+**Revision history.** 2026-07-03: original submission draft (§§1-3, 6-7 in their
+then-numbering). 2026-07-22: §§4-5 added (ground-truth joint-cumulant tests; probe-noise
+decomposition); §6 extended with the radiant-allomancer comparison; §7 extended with the
+conditional-final-layer transfer negative. 2026-07-23: second adversarial review;
+seed-sensitivity corrections in §2 and the Summary; referenced-submission summary added.
+2026-07-24: §6 town-hall relation with the covariance-rank measurement and the
+subspace-split negative; §8 discussion of non-random networks; editorial pass for
+register; acknowledgments, sampling-expectation corrections, and code availability
+added.
 
 **Bugs found and disclosed.** Two bookkeeping bugs in our own evaluation gates (a missing
 per-neuron σ factor, and post-ReLU statistics fed where pre-ReLU inputs were required,
