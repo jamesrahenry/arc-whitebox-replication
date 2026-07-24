@@ -25,7 +25,7 @@ published baseline); a variance-reducing shrinkage filter doubles the final erro
 reducing noise as designed (§5); and an independent team's layerwise bias re-anchoring
 failed in the same manner (§6).
 
-ARC's published cumulant-propagation algorithm ("kprop", arXiv:2605.05179) is accurate at
+ARC's published cumulant-propagation algorithm ("kprop" [1]) is accurate at
 depth 4 but degrades with depth, per its authors; we take that claim from their paper and
 start directly at the Phase-1 spec. At depth 32 (width 256, He-Gaussian, bias-free ReLU),
 we measure plain kprop (ARC's reference implementation, k_max=2) at mean 6.28e-5, median
@@ -57,7 +57,7 @@ development seeds), within 13.6% of the FLOP budget, graded as submission #31469
 5.9–7.4e-6 raw remains well above our own sampling entry's 1.61e-6 (§3).
 
 **C3 — Ground-truth joint-cumulant tests (§4).** Against keenanpepper's published full
-third-cumulant tensors (Hugging Face dataset `keenanpepper/whest-k3-tensors-2026`;
+third-cumulant tensors [2] (Hugging Face dataset `keenanpepper/whest-k3-tensors-2026`;
 locked IDs; evaluation-only policy and promotion gate committed up front, §4),
 we show the joint structure missing from the closure is real and compressible, and that
 an analytic carrier of it, despite good reconstruction (cosine 0.83), is still 4.5× worse
@@ -156,17 +156,18 @@ dynamical system.
 
 The remedy is to fit corrections on the chain's own trajectories rather than against
 step-local truth, so that compounding and compensation are part of the training signal.
-This is not a new principle; it is the idea behind DAgger and scheduled sampling in
-imitation learning (train the correction against the model's own rolled-out state, not
+This is not a new principle; it is the idea behind DAgger [3] and scheduled sampling
+[4] in imitation learning (train the correction against the model's own rolled-out state, not
 ground-truth teacher-forced state, so the training distribution matches the deployment
-distribution) and behind innovation-based recalibration in adaptive filtering (correct
+distribution) and behind innovation-based recalibration in adaptive filtering [5]
+(correct
 against the filter's own residual trajectory, not an idealized one). What is new here is
 narrow and specific: showing that a deterministic analytic propagation chain, rather than
 a learned sequence model or a stochastic filter, has the same
 compounding-and-compensation failure mode, and that the same remedy applies.
 
 - Chain state: (mean, covariance), propagated by a Hermite-series bivariate Gaussian ReLU
-  closure (exact diagonal; series `E[relu(u)relu(v)] = σuσv Σk ak(αu)ak(αv)ρ^k` with
+  closure [6, 7] (exact diagonal; series `E[relu(u)relu(v)] = σuσv Σk ak(αu)ak(αv)ρ^k` with
   `a1 = Φ(α)`, `a2 = φ(α)/2`, `ak = He_{k−2}(−α)φ(α)/k!`, truncated at K=10).
 - After each layer's closure step, apply linear corrections to the mean (8 features),
   the variance diagonal (6 features), and the covariance off-diagonals (2 matrix features
@@ -178,7 +179,7 @@ compounding-and-compensation failure mode, and that the same remedy applies.
   8.2e-6 vs 6.5e-6 held-out).
 - Fitting is sequential per layer (DAgger-style): fit layer l's coefficients on training
   states rolled forward with corrections 0..l−1 already applied. Training data: 40 nets
-  from keenanpepper's public per-layer moment atlas (Hugging Face dataset
+  from keenanpepper's public per-layer moment atlas [8] (Hugging Face dataset
   `keenanpepper/arc-whestbench-higher-moments-2026`); validation: 10 held-out nets
   (indices 40-49).
 
@@ -380,10 +381,9 @@ by the bias-amplification dynamics above, not by their variance performance.
 
 ## 6. Relation to concurrent write-ups
 
-**pscamillo's Phase-1 write-up**, ["Characterizing a systematic scale bias in Gaussian-closure
-activation estimation"](https://discourse.aicrowd.com/t/phase-1-write-up-characterizing-a-systematic-scale-bias-in-the-gaussian-closure-estimator-submission-314331/18063)
-(submission #314331, adjusted 2.45e-6; we have read the full PDF, not only the forum
-summary), reports a single-scalar multiplicative correction (~0.992, cross-validated as
+**pscamillo's Phase-1 write-up** [9], "Characterizing a systematic scale bias in
+Gaussian-closure activation estimation" (submission #314331, adjusted 2.45e-6; we have
+read the full PDF, not only the forum summary), reports a single-scalar multiplicative correction (~0.992, cross-validated as
 predictive rather than fit-to-benchmark) to a k=2 Gaussian-closure baseline, plus an
 extensive falsification map: third-cumulant propagation against ARC's own `mlp_kprop`,
 low-rank subspace projection of the degree-3 cumulant, temporal recurrence of the
@@ -417,15 +417,14 @@ matched data, §3); in both lines of work the binding ingredient is the fitting 
 not model capacity. We would welcome a cross-check of trajectory-fitting against their
 falsification suite.
 
-**evaaaz's write-up** (forum topic 18053) independently locates the sampling-side
+**evaaaz's write-up** [10] independently locates the sampling-side
 frontier at irreducible ReLU-kink variance; our sampling-family experiments (rotation, 1D
 control variates, per-net adaptivity, all null) are consistent with theirs, and we adopt
 their framing of where unbiased-sampling improvements must come from.
 
-**radiant-allomancer's write-up**, ["A variance-bias budget for deep white-box mean
-estimation"](https://discourse.aicrowd.com/t/phase-1-write-up-a-variance-bias-budget-for-deep-white-box-mean-estimation-submission-317660/18085)
-(submission #317660, adjusted 4.47e-7; read 2026-07-22; the numbers cited here are their
-claims from the forum post, not independently re-run by us), is the closest concurrent
+**radiant-allomancer's write-up** [11], "A variance-bias budget for deep white-box mean
+estimation" (submission #317660, adjusted 4.47e-7; read 2026-07-22; the numbers cited
+here are their claims from the forum post, not independently re-run by us), is the closest concurrent
 work to §§4–5 and converges with them from the opposite architecture. They run a
 sampling-heavy hybrid (RQMC prefix + moment shrinkage toward an analytic chain + analytic
 final layer + ridge corrector) and decompose its residual with a two-budget N-scaling fit
@@ -450,7 +449,7 @@ stack that appeared transferable to our sampling entry, the analytic conditional
 layer, and found it negative in our stack (§7): architecture components here are not
 modular, a caution relevant to readers of both write-ups.
 
-**Relation to the organizers' town hall (2026-07-15).** Jacob Hilton framed the
+**Relation to the organizers' town hall (2026-07-15) [12].** Jacob Hilton framed the
 challenge's core question as whether white-box estimates can outperform black-box
 sampling, noted that Phase-1 leaders are mostly QMC variants, and offered one concrete
 recovery hypothesis: *"as the depth increases the effective rank of the covariance matrix
@@ -547,7 +546,8 @@ use: it is the natural null model. Structure in a trained network can be defined
 deviation from the analytically predicted random baseline computed from the architecture
 alone, with zero forward passes. Preliminary measurements in this repository indicate the
 need for such a baseline is not hypothetical: random-initialization MLPs fed pure noise
-already exhibit 24-31 "significant" dimensions per layer under a Marchenko-Pastur test
+already exhibit 24-31 "significant" dimensions per layer under a Marchenko-Pastur [13]
+test
 (`research/arc/mp_null_check.py`), i.e. architecture-induced anisotropy that a naive
 spectral census miscounts as structure, and in transformers the raw significant-dimension
 count of a random-initialization control can exceed the trained model's
@@ -613,6 +613,52 @@ organizers on request; the full working-repository history likewise.
   the locked-set policy in `FULL_K3_FOLLOWUP.md`). ARC's kprop code
   (`alignment-research-center/mlp_cumulant_propagation`) used as the reference chain
   during diagnosis; the submitted estimator is self-contained.
+
+## References
+
+[1] Alignment Research Center (Wu et al.), the challenge's cumulant-propagation paper,
+arXiv:2605.05179 (2026). Reference implementation:
+github.com/alignment-research-center/mlp_cumulant_propagation.
+
+[2] keenanpepper, *whest-k3-tensors-2026*: full post-ReLU third-central-moment tensors
+for challenge IDs 800-809, two independent 1e8-sample MC streams per net. Hugging Face
+dataset `keenanpepper/whest-k3-tensors-2026` (published 2026-07).
+
+[3] S. Ross, G. Gordon, D. Bagnell. "A Reduction of Imitation Learning and Structured
+Prediction to No-Regret Online Learning." AISTATS 2011.
+
+[4] S. Bengio, O. Vinyals, N. Jaitly, N. Shazeer. "Scheduled Sampling for Sequence
+Prediction with Recurrent Neural Networks." NeurIPS 2015.
+
+[5] R. K. Mehra. "On the Identification of Variances and Adaptive Kalman Filtering."
+IEEE Transactions on Automatic Control, 1970.
+
+[6] Y. Cho, L. K. Saul. "Kernel Methods for Deep Learning." NeurIPS 2009 (the arccosine
+kernel / Gaussian ReLU moment closure).
+
+[7] B. Poole, S. Lahiri, M. Raghu, J. Sohl-Dickstein, S. Ganguli. "Exponential
+Expressivity in Deep Neural Networks Through Transient Chaos." NeurIPS 2016 (mean-field
+covariance propagation).
+
+[8] keenanpepper, *arc-whestbench-higher-moments-2026*: per-layer moment atlas for the
+public challenge nets. Hugging Face dataset
+`keenanpepper/arc-whestbench-higher-moments-2026` (published 2026-06).
+
+[9] pscamillo. "Characterizing a systematic scale bias in Gaussian-closure activation
+estimation." AIcrowd forum, posted 2026-07-06, read in full 2026-07-09.
+discourse.aicrowd.com/t/18063.
+
+[10] evaaaz. Sampling-frontier write-up. AIcrowd forum topic 18053, ~2026-07-02.
+discourse.aicrowd.com/t/18053.
+
+[11] radiant-allomancer. "A variance-bias budget for deep white-box mean estimation."
+AIcrowd forum, read 2026-07-22. discourse.aicrowd.com/t/18085.
+
+[12] ARC White Box Estimation Challenge Town Hall (J. Hilton, P. Christiano), 2026-07-15.
+youtu.be/pvCgbUJ-nTo.
+
+[13] V. A. Marchenko, L. A. Pastur. "Distribution of Eigenvalues for Some Sets of Random
+Matrices." Matematicheskii Sbornik, 1967.
 
 ## Acknowledgments
 
