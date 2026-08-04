@@ -2,7 +2,8 @@
 
 *Technical write-up for the ARC White-Box Estimation Challenge 2026, Phase 1 (algorithmic
 contribution submission). James Henry (jamesrahenry). 2026-07-03, revised through
-2026-07-24; revision history in "Disclosure and provenance" at the end.*
+2026-07-24; erratum added 2026-08-04; revision history in "Disclosure and provenance" at
+the end.*
 
 *Disclosure: this work was AI-assisted (Claude, Anthropic). The model proposed
 experiments, wrote the code, and drafted this document; the author directed the research
@@ -10,6 +11,59 @@ and reviewed the results. Quantitative claims trace to named scripts and committ
 results files, with three marked exceptions at point of use, and the document was
 independently reviewed twice against the underlying scripts and data. Details are given
 in "Disclosure and provenance" at the end.*
+
+## Erratum (2026-08-04): grader cost-model repricing under FLOPScope v0.10.0
+
+On 2026-08-04 the organizers released FLOPScope v0.10.0 (forum post 18125) and regraded
+all affected submissions in place. The cost model is now dtype-aware — float64
+operations bill at 2× the float32 rate, priced by output dtype — and data-movement
+operations (copy/fill/concatenate at 1 per element written; gather/sort/histogram at 4)
+are no longer free. The scoring formula, the λ = 1e11 FLOP/s wall-time rate, the per-MLP
+FLOP budget, and the 0.10 multiplier floor are unchanged. Every grader-reported
+multiplier and adjusted score quoted in this document was graded under the previous,
+dtype-blind model; the body text below is left as originally graded, and this erratum
+states what the official record now says. **No raw MSE in this document is affected**
+(the regrade left #314695's raw byte-identical at 5.88962e-6), and therefore none of the
+claimed contributions — the diagnosis (C1), the stabilization method (C2), the
+ground-truth cumulant tests (C3), the error budget (C4), or the negative results (C5) —
+is touched by the repricing.
+
+Corrected grader-reported values:
+
+| submission | quoted in this document (old model) | official after regrade |
+|---|---|---|
+| **#314695** (this write-up's artifact) | adjusted 9.97e-7, multiplier 0.169 | **adjusted 1.76842e-6, multiplier 0.300** |
+| our sampling entry | adjusted 3.17e-7 | regraded 5.884e-7; superseded by a float32 resubmission, **#323492, adjusted 3.07e-7** (raw identical to 5 digits) |
+| pscamillo, #314331 (§6) | adjusted 2.45e-6 | 2.4501e-6 — unchanged (at the 0.10 multiplier floor, insensitive to the repricing) |
+| radiant-allomancer, #317660 (§6) | adjusted 4.47e-7 | 4.98e-7 |
+
+Why #314695 moved the most of these: its hot path runs in default float64 (the probe
+draws float64 normals, so every matmul against the grader's float32 weights promotes to
+the 2× rate). Re-metered under flopscope 0.10.0 (`repricing_erratum_check.py`, committed
+alongside the other artifacts), the graded file bills 7.4031e10 FLOPs per net versus
+3.7040e10 for a float32 port with identical arithmetic (ratio 1.999); the port changes
+the returned per-layer means by at most 2.7e-6 against a per-element RMSE of ~2.4e-3, so
+raw MSE is unaffected. Scaling the regraded multiplier by the measured bill ratio puts a
+float32 resubmission at multiplier ≈ 0.15, adjusted ≈ 0.9e-6 — essentially the numbers
+originally quoted. We have not resubmitted: the contribution claimed for this artifact
+is mechanistic, not positional, and the cost model does not touch it.
+
+Two passages should be read with corrections. First, the wall-time paragraph following
+the #314695 summary table attributes the gap between the FLOP share (13.6%) and the
+multiplier (0.169) to Python-dispatch wall time; under v0.10.0 the regraded multiplier
+(0.300) is accounted for by the FLOP bill alone, the wall-time term having become
+negligible (v0.10.0 also moved the metering backend to seven physical cores). The
+paragraph's closing claim should now read: dtype, not wall-time batching, is the
+dominant multiplier lever for this estimator family. Second, the economics line in §3
+("multiplier ≈ 0.14–0.3 ... adjusted score is ~1e-6") reads, under the new model with a
+float32 hot path, multiplier ≈ 0.15–0.30 and adjusted ≈ 0.9–1.8e-6; the conclusion —
+well short of the sampling frontier — is unchanged, and indeed strengthened: the
+repricing penalized dtype-naive mid-multiplier entries like this one hardest, while the
+frontier entries sit at the multiplier floor and barely moved. The §5 ceiling statement
+("4–5e-7 adjusted at the multiplier floor") is unaffected, as the floor itself is
+unchanged; the sampling replica expectation (≈4.5e-7) was measured under the old model
+and shifts by only a few percent for a float32-clean implementation (our graded pair:
+3.17e-7 → 3.07e-7).
 
 ## Summary
 
@@ -615,6 +669,9 @@ organizers on request; the full working-repository history likewise.
   rounded; they need not multiply exactly; grader, 2026-07-03). Consistent with the
   seed-resampled held-out expectation (7.45e-6 on nets 40-49, 8.13e-6 on 56 fresh nets;
   see §2's seed-sensitivity paragraph; the graded raw sits between the fixed-seed and resampled figures).
+- `repricing_erratum_check.py` — the erratum's re-metering of `estimator_chain.py` under
+  FLOPScope v0.10.0: float64 bill 7.4031e10 vs 3.7040e10 for a float32 port (ratio
+  1.999), output delta ≤ 2.7e-6 (raw MSE unaffected).
 - `chain_port_refit.py` — portable-step chain + stabilizer fitting (reproduces the 5.2e-6
   fixed-development-seed value; seed-resampled expectation 7.45e-6, §2).
 - `chain_port_refit_freshval.py` — eval-only check of the frozen coefficients against
@@ -751,7 +808,10 @@ seed-sensitivity corrections in §2 and the Summary; referenced-submission summa
 2026-07-24: §6 town-hall relation with the covariance-rank measurement and the
 subspace-split negative; §8 discussion of non-random networks; editorial pass for
 register; acknowledgments, sampling-expectation corrections, and code availability
-added.
+added. 2026-08-04: erratum for the FLOPScope v0.10.0 cost-model repricing (all
+grader-reported multiplier/adjusted figures regraded in place; raw MSEs and all claimed
+contributions unaffected; body text left as originally graded, corrections stated in
+the erratum at the top; supporting measurement in `repricing_erratum_check.py`).
 
 **Bugs found and disclosed.** Two bookkeeping bugs in our own evaluation gates (a missing
 per-neuron σ factor, and post-ReLU statistics fed where pre-ReLU inputs were required,
