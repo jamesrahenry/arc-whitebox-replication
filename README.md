@@ -13,7 +13,7 @@ pre-registration evidence for the locked-set policy of §4.
 
 ## Layout
 
-- `WRITEUP.md` — the document itself (rendered copy: `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695.pdf`; forum announcement text: `FORUM_POST.md`).
+- `WRITEUP.md` — the document itself, including the 2026-08-04 erratum for the FLOPScope v0.10.0 cost-model repricing (current rendered copy: `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695_erratum-v0100.pdf`; the original graded-time render, `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695.pdf`, is kept byte-identical as the record of what was submitted; forum announcement text: `FORUM_POST.md`, erratum reply: `ERRATUM_POST.md`).
 - `moment_chain/` — the graded submission (`estimator_chain.py`), the stabilizer fitting
   and validation scripts, the diagnosis series (§1), the ground-truth K3 test suite (§4)
   with its experiment ledger (`FULL_K3_FOLLOWUP.md`), and per-experiment `*_results.json`.
