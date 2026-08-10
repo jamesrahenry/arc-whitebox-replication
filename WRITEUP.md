@@ -65,6 +65,11 @@ unchanged; the sampling replica expectation (≈4.5e-7) was measured under the o
 and shifts by only a few percent for a float32-clean implementation (our graded pair:
 3.17e-7 → 3.07e-7).
 
+*A second dated addition, "Addendum (2026-08-10): the stabilizer schedule is state, not
+depth", appears before §9: post-deadline results showing the §2 coefficient table is a
+state lookup in disguise, with a mechanistic characterization of the challenge
+distribution's hard tail.*
+
 ## Summary
 
 The central finding of this work is that a deep moment-propagation chain behaves as an
@@ -653,6 +658,76 @@ change what the fitted correction means. We consider this the main obstruction t
 transferring the §2 method as-is, and an appropriate subject for Phase 2 alongside the
 rank-scheduled carriers discussed in §6.
 
+## Addendum (2026-08-10): the stabilizer schedule is state, not depth
+
+*This section was added after the Phase 1 submission deadline and the private
+re-evaluation selections (both 2026-08-10); nothing in it was used in any graded
+submission. It is included under the mechanistic-contribution window because it answers a
+question §8 leaves open — which parts of the method are depth-32-specific — and because
+the answer characterizes the hard tail of the challenge distribution. Scripts and
+committed results: `post_phase1_state_keyed/` in the replication repository, kept
+separate from the graded-time package.*
+
+The graded estimator's only depth-32 dependency is the coefficient table itself: 512
+doubles, 16 stabilizer coefficients per layer, looked up by layer index and clamped to
+row 31 beyond depth 32. Everything else — probe, closure, propagation — is
+depth-agnostic. We refit the same 16 correction slots as a function of measured
+per-layer state instead of index: a B=8 polynomial basis in q = tr(Σ_pre)²/(w·‖Σ_pre‖²_F)
+(the per-layer participation-ratio fraction — §6's rank-contraction measurement,
+`covariance_pr_depth.py`, operationalized as a control signal; computable from trace and
+Frobenius norm alone), the mean and standard deviation of a = μ/σ (the ReLU operating
+point), and the mean off-diagonal |ρ| (`chain_state_keyed.py`). 128 parameters replace
+512, no layer index appears anywhere, and the fit uses the same 40/10 split, probe
+seeds, and sequential fit-on-own-trajectory structure as the deployed table.
+
+Three results, all against the deployed coefficients on identical probes:
+
+**Depth 32 (held-out nets 40–49): parity.** State-keyed 4.74e-6 mean / 4.44e-6 median
+final-layer MSE vs 5.21e-6 / 4.65e-6 index-keyed, 5/10 per-net wins, and at-or-better at
+every layer from L9 on. (The reference harness reproduces the deployed table's 5.2e-6
+from §2 exactly.) One caveat this document's standards require: the fit's final damped
+polish stage accepts iterations by validation improvement, so the 4.74e-6 carries mild
+validation selection — the pre-polish sequential fit reads 5.12e-6, and the clean
+generalization figures are the 200 untouched nets below. The claim here is parity with
+4× fewer parameters, not superiority.
+
+**Depths 48 and 64 (self-generated He-Gaussian nets, weight convention verified against
+challenge nets; MC ground truth, 4e5 samples; n=6 per depth,
+`depth_extrap_eval.py`): both schemes transfer — and the reason is a finding.** We
+expected index-clamping to fail out-of-range. It does not (depth 48: clamped 8.63e-6
+mean / 5.45e-6 median vs state-keyed 5.85e-6 / 5.23e-6; depth 64: 4.58e-6 / 2.83e-6 vs
+4.76e-6 / 2.59e-6; bare chain 4.8–5.1e-5 at both depths), because the chain's state
+trajectory saturates past roughly L30: the rank contraction of §6 completes, the
+operating point drifts slowly, and "the coefficients for layer 31" remain approximately
+correct for every later layer. The index table survives extrapolation because it was
+secretly a state lookup whose state stops changing. Consistent with this, depth-64 error
+is lower than depth-32 — the saturated regime is effectively low-dimensional and easier
+to track. State-keying achieves the same transfer with zero fitted data past layer 32,
+which is the cleaner mechanistic statement: the schedule the table encodes is a function
+of where the net is in its rank-collapse trajectory, not of how deep it is.
+
+**200 unseen public-split nets (nets 50–249, official `final_means` as truth, probe
+seeds disjoint from all fitting, `tail_robustness_eval.py`): the improvement concentrates
+in the tail.** Overall, state-keyed 6.92e-6 mean / 5.67e-6 median vs index-keyed 7.60e-6
+/ 6.17e-6, 125/200 per-net wins. Split by index-keyed difficulty, the improvement ratio
+is 1.06× in the body (below p90) but 1.20× in the p90+ tail (2.10e-5 → 1.74e-5), with
+corr(log difficulty, log improvement) = +0.31. Read mechanistically: a measurable part
+of what makes the hard nets hard is not irreducible variance but correction-model
+mismatch on nets whose internal state at layer l is atypical for layer l — a failure
+mode an index lookup structurally cannot see and a state lookup partially recovers at
+fixed sample budget. This bears on keenanpepper's public-50 distribution analysis
+(2026-08-10, which prompted this line of work): the upper tail that carries ~36% of
+full-split error is, in part, the atypical-state-trajectory population, and tail
+membership should therefore be predictable from weights alone via distance of a net's
+state-descriptor trajectory from the ensemble band — a falsifiable prediction we have
+not yet tested.
+
+One negative result, consistent with §5: a pooled variant of the fit (regress all layers
+of the previous iteration's trajectory at once, iterate) diverged within two refit
+iterations in a reduced-scale pilot (6 nets, 1024-sample probes), while the sequential
+fit-on-own-trajectory structure was stable throughout. The keying can change; the
+trajectory-fitting requirement cannot.
+
 ## 9. Artifacts
 
 **Code availability.** Every script and results file referenced in this document is
@@ -812,6 +887,11 @@ added. 2026-08-04: erratum for the FLOPScope v0.10.0 cost-model repricing (all
 grader-reported multiplier/adjusted figures regraded in place; raw MSEs and all claimed
 contributions unaffected; body text left as originally graded, corrections stated in
 the erratum at the top; supporting measurement in `repricing_erratum_check.py`).
+2026-08-10: addendum (state-keyed stabilizer) added before §9 — post-deadline results,
+clearly marked as such, none used in any graded submission; scripts and results in the
+replication repository's `post_phase1_state_keyed/`, separate from the graded-time
+package. Every number in the addendum traces to a committed script and results file
+under the same standard as the rest of the document.
 
 **Bugs found and disclosed.** Two bookkeeping bugs in our own evaluation gates (a missing
 per-neuron σ factor, and post-ReLU statistics fed where pre-ReLU inputs were required,
