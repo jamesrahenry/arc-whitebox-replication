@@ -1,0 +1,81 @@
+{
+ "config": {
+  "n_nets": 100,
+  "topk": 16
+ },
+ "correlations": {
+  "gap@pr (all layers)__mean_mse": {
+   "spearman": 0.008136813681368137,
+   "retrieval": 0
+  },
+  "gap@pr (all layers)__bias2": {
+   "spearman": -0.16084008400840083,
+   "retrieval": 1
+  },
+  "gap@pr (all layers)__var": {
+   "spearman": 0.19788778877887786,
+   "retrieval": 0
+  },
+  "gap@pr (L16+)__mean_mse": {
+   "spearman": -0.00786078607860786,
+   "retrieval": 1
+  },
+  "gap@pr (L16+)__bias2": {
+   "spearman": -0.15590759075907587,
+   "retrieval": 2
+  },
+  "gap@pr (L16+)__var": {
+   "spearman": 0.17951395139513948,
+   "retrieval": 1
+  },
+  "min_gap_top16 (all)__mean_mse": {
+   "spearman": -0.026978697869786974,
+   "retrieval": 2
+  },
+  "min_gap_top16 (all)__bias2": {
+   "spearman": 0.014569456945694568,
+   "retrieval": 2
+  },
+  "min_gap_top16 (all)__var": {
+   "spearman": -0.14387038703870386,
+   "retrieval": 1
+  },
+  "dk_sens (all layers)__mean_mse": {
+   "spearman": -0.0034683468346834684,
+   "retrieval": 2
+  },
+  "dk_sens (all layers)__bias2": {
+   "spearman": -0.11368736873687367,
+   "retrieval": 1
+  },
+  "dk_sens (all layers)__var": {
+   "spearman": 0.17753375337533753,
+   "retrieval": 1
+  },
+  "dk_sens (L16+)__mean_mse": {
+   "spearman": 0.04434443444344434,
+   "retrieval": 2
+  },
+  "dk_sens (L16+)__bias2": {
+   "spearman": -0.1042184218421842,
+   "retrieval": 1
+  },
+  "dk_sens (L16+)__var": {
+   "spearman": 0.24307230723072307,
+   "retrieval": 1
+  },
+  "pr/w (reference)__mean_mse": {
+   "spearman": -0.011761176117611759,
+   "retrieval": 1
+  },
+  "pr/w (reference)__bias2": {
+   "spearman": 0.10198619861986198,
+   "retrieval": 1
+  },
+  "pr/w (reference)__var": {
+   "spearman": -0.18126612661266123,
+   "retrieval": 0
+  }
+ },
+ "runtime_s": 108.4
+}
