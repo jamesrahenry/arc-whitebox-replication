@@ -18,6 +18,8 @@ The short version. The graded estimator's only depth-32 dependency is its stabil
 
 One negative result for the methods record, consistent with §5 of the write-up: a pooled fit (all layers at once, iterated) diverged within two refit iterations; the sequential fit-on-the-chain's-own-trajectory structure was stable throughout. The keying can change; the trajectory-fitting requirement cannot.
 
+*Added at posting time (2026-08-11), since several post-close write-ups landed after this addendum was rendered:* the convergence is worth naming. amalgonim's write-up (submission 324409, topic 18151) independently finds that Edgeworth corrections **degrade** the chained closure (3.8×) — §1c of my write-up, replicated with different machinery — and measures the closure family's floor at 8.8e-7, putting a number on §5's "well short of the sampling frontier." Meanwhile both Butterbaugh's write-up (submission 326094, topic 18147: exact Gaussian structure is "effective as a control for subtraction but fails as a direct predictor") and Cipo's post-mortem (topic 18152: control variates built on inter-layer correlations) arrive at the role §8 proposed for this machinery — the analytic chain's frontier value is as a **control/null model**, not a predictor. The state-keyed line above is aimed at exactly that role: a null you can evaluate per-net, cheaply, from the weights alone.
+
 ---
 
 ## Post checklist
