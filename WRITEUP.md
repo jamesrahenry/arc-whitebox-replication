@@ -68,7 +68,10 @@ and shifts by only a few percent for a float32-clean implementation (our graded 
 *A second dated addition, "Addendum (2026-08-10): the stabilizer schedule is state, not
 depth", appears before §9: post-deadline results showing the §2 coefficient table is a
 state lookup in disguise, with a mechanistic characterization of the challenge
-distribution's hard tail.*
+distribution's hard tail. A third, "Addendum 2 (2026-08-13)", follows it: the 08-10
+addendum's weights-only tail prediction tested and half-retracted, a reinterpretation of
+§7's rotation null as the isotropy premise behind the published cubature entries, and a
+sign audit of our artifacts against the 18151 appendix's Edgeworth finding.*
 
 ## Summary
 
@@ -728,6 +731,61 @@ iterations in a reduced-scale pilot (6 nets, 1024-sample probes), while the sequ
 fit-on-own-trajectory structure was stable throughout. The keying can change; the
 trajectory-fitting requirement cannot.
 
+## Addendum 2 (2026-08-13): the prediction tested, a reinterpretation, and a sign audit
+
+*Same conventions as the previous additions: post-deadline, dated, graded-time text
+untouched, nothing here used in any graded submission; every number traces to a committed
+script in the replication repository's `post_phase1_state_keyed/`. Item 1 was posted as
+follow-up replies in this document's forum thread on 2026-08-11–12; it is consolidated
+here because this document, not the thread, is the record.*
+
+**1. The 2026-08-10 addendum's prediction, tested and half-retracted.** That addendum
+predicted tail membership (which nets are hard to estimate) would be predictable from
+weights alone via distance of a net's state-descriptor trajectory from the ensemble band.
+We tested it three ways and it failed three ways, while the mechanism claim strengthened.
+First, the tail is real: per-net difficulty measured at one probe seed and at the 8-seed
+intrinsic level agree at Spearman +0.82 (100 nets; `multiseed_tail_check.py`) — probe
+luck is not the story. Second, the state-keyed corrections' advantage *grows* on the
+intrinsic tail: 1.07× in the body versus 1.32× on the p90+ tail (paired, probe seeds
+shared). Third, no scalar weights-only statistic we tried retrieves that tail:
+band-distance atypicality reaches +0.24 against the bias² component and retrieves at
+chance; an ensemble version of the kink-fraction hypothesis (from the structure-aware
+write-up, topic 18106) is *inverted* (−0.19; high-kink nets are slightly easier); and
+Davis–Kahan eigengap statistics computed from deterministically propagated covariances
+are noise-grade throughout (`kink_fraction_tail_check.py`, `eigengap_tail_check.py`).
+Our reading: He-Gaussian ensembles at this width are spectrally self-averaging, so
+marginal spectral summaries carry no per-net signal; what makes hard nets hard is
+directional and joint — how the mean trajectory aligns with the covariance eigenvectors
+layer by layer — which is exactly what the state-keyed corrections read implicitly and
+what any symmetric scalar destroys. Mechanism confirmed, operationalization retracted.
+
+**2. A reinterpretation of §7's rotation null, in light of the cubature write-ups.** Two
+Phase 1 entries (topics 18149 and 18145) replaced random sampling with the same fixed
+66,048-direction Kerdock/MUB spherical 5-design and graded at 1.44–1.55e-7 adjusted. Our
+§7 negative — active-subspace input rotations are worse than identity (aligned
+1.05–1.09×, random 1.12–1.21×), because the linearized chain's singular values are barely
+separated at width 256 (s2/s1 ≈ 0.84) — is, we now note, the measured premise their
+approach needs: when no preferred input subspace exists, adaptive or aligned direction
+choice cannot beat fixed uniform angular coverage, and a spherical design is the right
+answer to the only question left. We record this because the isotropy measurement appears
+in no cubature write-up, and a null result acquiring explanatory value for someone else's
+positive result is worth stating explicitly.
+
+**3. A sign audit against the closure-floor write-up.** The 18151 appendix reports that
+the standard third-cumulant readout correction carries a sign error — the term is
+−(g1/6)·a·φ(a), not positive — and that several published "Edgeworth makes it worse"
+readout numbers are that artifact, while cumulant injection *inside* the chain genuinely
+degrades for the compensation-dynamics reason this document's §1c states (which their
+appendix credits). We audited our own artifacts against this: the deployed estimator's
+correction basis carries the correct negative sign (`estimator_chain.py`, the cm3 term) —
+and because our coefficients are fitted rather than fixed, a sign convention could not
+have survived fitting in any case; our §4 one-step result (a first-order correction from
+true tensors *improves* one-step mean MSE 3.795e-6 → 8.78e-7) is consistent with the
+correct sign; and §1c's claim is, and was, scoped to the chained case. The distinction
+their appendix draws — readout-Edgeworth partly artifact, in-chain Edgeworth real
+dynamics — is the correct reading of this document's §1c, and we adopt their terminology
+gratefully.
+
 ## 9. Artifacts
 
 **Code availability.** Every script and results file referenced in this document is
@@ -891,7 +949,13 @@ the erratum at the top; supporting measurement in `repricing_erratum_check.py`).
 clearly marked as such, none used in any graded submission; scripts and results in the
 replication repository's `post_phase1_state_keyed/`, separate from the graded-time
 package. Every number in the addendum traces to a committed script and results file
-under the same standard as the rest of the document.
+under the same standard as the rest of the document. 2026-08-13: Addendum 2 — the 08-10
+addendum's tail prediction tested three ways and retracted at the operationalization
+level while the mechanism strengthened (consolidating the 08-11/12 forum follow-ups into
+the record); §7's rotation null reinterpreted as the isotropy premise for the published
+Kerdock-cubature entries (topics 18145/18149); sign audit against the 18151 appendix's
+Edgeworth sign-error finding (our artifacts carry the correct sign; §1c's scope
+confirmed as the chained case). Same conventions and tracing standard.
 
 **Bugs found and disclosed.** Two bookkeeping bugs in our own evaluation gates (a missing
 per-neuron σ factor, and post-ReLU statistics fed where pre-ReLU inputs were required,

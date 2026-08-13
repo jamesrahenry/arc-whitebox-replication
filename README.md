@@ -13,7 +13,7 @@ pre-registration evidence for the locked-set policy of §4.
 
 ## Layout
 
-- `WRITEUP.md` — the document itself, including the 2026-08-04 erratum for the FLOPScope v0.10.0 cost-model repricing and the 2026-08-10 addendum (state-keyed stabilizer; post-deadline results, scripts in `post_phase1_state_keyed/`). Current rendered copy: `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695_addendum-20260810.pdf`; the erratum-only render (`..._erratum-v0100.pdf`) and the original graded-time render (`Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695.pdf`) are kept byte-identical as records. Forum text: `FORUM_POST.md`, erratum reply: `ERRATUM_POST.md`, addendum reply: `ADDENDUM_POST.md`.
+- `WRITEUP.md` — the document itself, including the 2026-08-04 erratum for the FLOPScope v0.10.0 cost-model repricing and the 2026-08-10 addendum (state-keyed stabilizer; post-deadline results, scripts in `post_phase1_state_keyed/`). Current rendered copy: `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695_addendum2-20260813.pdf`; the erratum-only render (`..._erratum-v0100.pdf`) and the original graded-time render (`Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695.pdf`) are kept byte-identical as records. Forum text: `FORUM_POST.md`, erratum reply: `ERRATUM_POST.md`, addendum reply: `ADDENDUM_POST.md`.
 - `moment_chain/` — the graded submission (`estimator_chain.py`), the stabilizer fitting
   and validation scripts, the diagnosis series (§1), the ground-truth K3 test suite (§4)
   with its experiment ledger (`FULL_K3_FOLLOWUP.md`), and per-experiment `*_results.json`.
