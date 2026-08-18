@@ -17,6 +17,11 @@ pre-registration evidence for the locked-set policy of §4.
 - `moment_chain/` — the graded submission (`estimator_chain.py`), the stabilizer fitting
   and validation scripts, the diagnosis series (§1), the ground-truth K3 test suite (§4)
   with its experiment ledger (`FULL_K3_FOLLOWUP.md`), and per-experiment `*_results.json`.
+- `trained_refit/` — the state-keyed stabilizer refit on *trained* networks at the
+  Phase-1 spec (the write-up §8's "toward non-random networks", measured): ~7–12×
+  validation bulk repair, edge-indicator fix, and the honest transfer failure that
+  makes corrections population objects. Companion to the Model_Zoo_Cartography paper;
+  fitting code and corpus live there.
 - `research/arc/` — the probe-noise decomposition suite (§5), the town-hall measurements
   (§6), the subspace-split probe (§6/§7), and the null-model census scripts cited in §8,
   with results.
