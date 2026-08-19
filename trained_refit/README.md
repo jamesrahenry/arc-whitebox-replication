@@ -12,8 +12,7 @@ classifiers). Fitting code and corpus live in the companion repo
 refit_trained.py`, with `chain_state_keyed.py` vendored from here); the
 result JSONs are copied into this folder, fitted coefficients embedded
 (`theta_b64`). The weights corpus (`james-ra-henry/MZC-Corpus`, 1,569 nets
-with full training provenance) is private until the companion paper posts,
-then flips public.
+with full training provenance) is public.
 
 ## The headline, for challenge purposes
 
