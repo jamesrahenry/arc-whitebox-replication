@@ -11,6 +11,21 @@ repository contains exactly those scripts and results files, copied verbatim fro
 private working repository; `PROVENANCE.md` records the snapshot cut and the
 pre-registration evidence for the locked-set policy of §4.
 
+## Recognition
+
+*Updated: 2026-12-16 17:55 UTC*
+
+This work received a **$2,000 Community Contribution Prize** in the ARC White-Box
+Estimation Challenge 2026, "for publishing experiments and code showing how errors at
+different layers can partly cancel." The prize cites the error-cancellation study
+([forum](https://discourse.aicrowd.com/t/18097/1), code in this repository), the
+survey of participants' estimation techniques
+([forum](https://discourse.aicrowd.com/t/18157/1)), and the analytic-vs-sampling
+comparison ([forum](https://discourse.aicrowd.com/t/18177/4), `analytic_vs_sampling/`).
+See the official
+[winners page](https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026/winners).
+No Phase 2 write-up was submitted.
+
 ## Layout
 
 - `WRITEUP.md` — the document itself, including the 2026-08-04 erratum for the FLOPScope v0.10.0 cost-model repricing and the 2026-08-10 addendum (state-keyed stabilizer; post-deadline results, scripts in `post_phase1_state_keyed/`). Current rendered copy: `Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695_addendum2-20260813.pdf`; the erratum-only render (`..._erratum-v0100.pdf`) and the original graded-time render (`Henry_ARC-WhiteBox_Phase1_Writeup_Submission-314695.pdf`) are kept byte-identical as records. Forum text: `FORUM_POST.md`, erratum reply: `ERRATUM_POST.md`, addendum reply: `ADDENDUM_POST.md`.
