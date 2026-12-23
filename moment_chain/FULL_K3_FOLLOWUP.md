@@ -220,7 +220,7 @@ below are superseded; see the corrected readouts immediately following each.
 
 ## GPU-Host Batch Completion (2026-07-17 22:26 UTC)
 
-*Ran on the Eigan GPU host via Prefect deployment `arc-k3-locked-eval`
+*Ran on an external GPU host via Prefect deployment `arc-k3-locked-eval`
 (flow run `wonderous-stories`, MLflow experiment `arc-whitebox-k3`, run
 `k3-locked-eval`). CPU/RAM/disk-bound — the GPU was idle; the host was used
 only for its RAM and the ~250 GB cache. 15m 42s wall. Results JSONs pulled
